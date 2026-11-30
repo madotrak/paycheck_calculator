@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import {
   calculatePaycheck,
+  compareTakeHome,
   formatMoney,
   formatRate,
   FREQUENCY,
@@ -10,8 +11,9 @@ import {
   type PayResult,
 } from "@/lib/paycheck/calculate";
 import { AdsenseBanner } from "@/components/adsense-banner";
+import { CompareMode, ComparePromo } from "@/components/compare-pay";
 import { SiteFooter, SiteNav } from "@/components/site-chrome";
-import { statesAlphabetical, type FilingStatus } from "@/lib/paycheck/tax";
+import { statesAlphabetical, type FilingStatus, type StateRule } from "@/lib/paycheck/tax";
 
 const STORAGE_KEY = "takehome-inputs-v1";
 
@@ -108,6 +110,7 @@ function hasAdjustments(values: FormValues): boolean {
 export function PaycheckApp() {
   const [values, setValues] = useState<FormValues>(DEFAULTS);
   const [openAdjust, setOpenAdjust] = useState(false);
+  const [mode, setMode] = useState<"calc" | "compare">("calc");
   const [hydrated, setHydrated] = useState(false);
   const states = useMemo(() => statesAlphabetical(), []);
 
@@ -169,6 +172,7 @@ export function PaycheckApp() {
           <p className="text-sm text-faint">Estimate only</p>
         </header>
 
+        {mode === "calc" ? (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
           <form
             className="flex flex-col gap-5 rounded-3xl border border-line bg-card p-4"
@@ -403,6 +407,11 @@ export function PaycheckApp() {
 
           <ResultPanel result={result} />
         </div>
+        ) : (
+          <CompareMode states={states} onBack={() => setMode("calc")} />
+        )}
+
+        {mode === "calc" ? <ComparePromo onOpen={() => setMode("compare")} /> : null}
 
         <p className="max-w-3xl text-sm text-faint">
           The estimate uses publicly available tax information and payroll guidelines for estimation purposes only. It annualizes this check
@@ -422,6 +431,7 @@ export function PaycheckApp() {
         <SiteFooter />
       </div>
 
+      {mode === "calc" ? (
       <div className="pay-dock fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-4 pt-3 lg:hidden">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <div>
@@ -434,6 +444,7 @@ export function PaycheckApp() {
           </p>
         </div>
       </div>
+      ) : null}
     </main>
   );
 }

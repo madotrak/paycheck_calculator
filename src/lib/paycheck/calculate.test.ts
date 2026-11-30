@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculatePaycheck, type PaycheckInputs } from "./calculate.ts";
+import { calculatePaycheck, compareTakeHome, cents, type PaycheckInputs } from "./calculate.ts";
 import { federalIncomeTax, qualifiedOvertimeDeduction } from "./tax.ts";
 
 function base(overrides: Partial<PaycheckInputs> = {}): PaycheckInputs {
@@ -94,6 +94,25 @@ test("double time only deducts the FLSA half, and separate filers get none", () 
   const separate = calculatePaycheck(base({ hourly: 20, overtimeHours: 10, filing: "mfs" }));
   assert.equal(annual("federal", separate), 4_684);
   assert.match(separate.rows.find((item) => item.id === "federal")?.detail ?? "", /joint return/);
+});
+
+test("two job offers compare on annual take-home", () => {
+  const lower = calculatePaycheck(base({ hourly: 20 }));
+  const higher = calculatePaycheck(base({ hourly: 25 }));
+  const ahead = compareTakeHome(lower, higher);
+  assert.equal(ahead.winner, "b");
+  assert.equal(ahead.annual, cents(higher.takeHomeAnnual - lower.takeHomeAnnual));
+  assert.equal(ahead.weekly, cents(ahead.annual / 52));
+  assert.equal(ahead.monthly, cents(ahead.annual / 12));
+  assert.ok(ahead.annual > 0);
+
+  const same = compareTakeHome(lower, calculatePaycheck(base({ hourly: 20 })));
+  assert.equal(same.winner, "tie");
+  assert.equal(same.annual, 0);
+
+  const behind = compareTakeHome(higher, lower);
+  assert.equal(behind.winner, "a");
+  assert.ok(behind.annual < 0);
 });
 
 test("Publication 15-T 2026 annual percentage checkpoints", () => {

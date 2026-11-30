@@ -197,6 +197,126 @@
           </section>
         </div>
 
+        <button type="button" class="card compare-promo" id="compare-promo">
+          <span class="compare-promo-top">
+            <span class="compare-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 7h11M15 4l3 3-3 3M17 17H6M9 14l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Compare pay
+            </span>
+            <span class="compare-badge">New feature</span>
+          </span>
+          <span class="compare-copy">Compare two jobs, hourly rates, or overtime scenarios to see which puts more money in your pocket.</span>
+          <span class="compare-cta">Compare two paychecks →</span>
+        </button>
+
+        <section id="compare-view" class="compare-view" hidden>
+          <button type="button" class="reset" id="compare-back">Back to calculator</button>
+          <header class="mast">
+            <div>
+              <p class="eyebrow">Two offers</p>
+              <h2>Compare pay</h2>
+            </div>
+          </header>
+          <label class="field" for="compare-filing">
+            Filing status
+            <span class="control">
+              <select id="compare-filing">
+                <option value="single">Single</option>
+                <option value="mfj">Married filing jointly</option>
+                <option value="mfs">Married filing separately</option>
+                <option value="hoh">Head of household</option>
+              </select>
+              <svg class="chevron select-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </label>
+          <div class="compare-jobs">
+            <div class="card job-card">
+              <h3>Job A</h3>
+              <label class="field">Name<input data-offer="a" data-key="name" value="Job A" /></label>
+              <div class="pair">
+                <label class="field">Hourly wage<span class="control"><span class="prefix">$</span><input class="with-prefix" data-offer="a" data-key="hourly" inputmode="decimal" value="20" /></span></label>
+                <label class="field">Hours this paycheck<input data-offer="a" data-key="hours" inputmode="decimal" value="40" /></label>
+              </div>
+              <div class="pair">
+                <label class="field">Overtime hours<input data-offer="a" data-key="overtime" inputmode="decimal" value="0" /></label>
+                <label class="field">OT rate<input data-offer="a" data-key="otRate" inputmode="decimal" value="1.5" /></label>
+              </div>
+              <label class="field">Pay frequency
+                <span class="control">
+                  <select data-offer="a" data-key="frequency">
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Every 2 weeks</option>
+                    <option value="semimonthly">Twice a month</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                  <svg class="chevron select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </label>
+              <label class="field">State
+                <span class="control">
+                  <select data-offer="a" data-key="state"></select>
+                  <svg class="chevron select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </label>
+              <div class="pair">
+                <label class="field">401(k) percent<input data-offer="a" data-key="retirement" inputmode="decimal" placeholder="0" /></label>
+                <label class="field">Health per check<input data-offer="a" data-key="health" inputmode="decimal" placeholder="0" /></label>
+              </div>
+            </div>
+            <div class="card job-card">
+              <h3>Job B</h3>
+              <label class="field">Name<input data-offer="b" data-key="name" value="Job B" /></label>
+              <div class="pair">
+                <label class="field">Hourly wage<span class="control"><span class="prefix">$</span><input class="with-prefix" data-offer="b" data-key="hourly" inputmode="decimal" value="24" /></span></label>
+                <label class="field">Hours this paycheck<input data-offer="b" data-key="hours" inputmode="decimal" value="40" /></label>
+              </div>
+              <div class="pair">
+                <label class="field">Overtime hours<input data-offer="b" data-key="overtime" inputmode="decimal" value="0" /></label>
+                <label class="field">OT rate<input data-offer="b" data-key="otRate" inputmode="decimal" value="1.5" /></label>
+              </div>
+              <label class="field">Pay frequency
+                <span class="control">
+                  <select data-offer="b" data-key="frequency">
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Every 2 weeks</option>
+                    <option value="semimonthly">Twice a month</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                  <svg class="chevron select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </label>
+              <label class="field">State
+                <span class="control">
+                  <select data-offer="b" data-key="state"></select>
+                  <svg class="chevron select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </label>
+              <div class="pair">
+                <label class="field">401(k) percent<input data-offer="b" data-key="retirement" inputmode="decimal" placeholder="0" /></label>
+                <label class="field">Health per check<input data-offer="b" data-key="health" inputmode="decimal" placeholder="0" /></label>
+              </div>
+            </div>
+          </div>
+          <section class="card compare-results" id="compare-results" aria-live="polite">
+            <h2 class="eyebrow">Comparison results</h2>
+            <p id="compare-winner" class="compare-winner">Job B pays more</p>
+            <p id="compare-week" class="compare-delta">+$0/week</p>
+            <div class="compare-sides">
+              <p id="compare-side-a"></p>
+              <p id="compare-side-b"></p>
+            </div>
+            <div class="compare-lines">
+              <div class="compare-line"><span>Monthly difference</span><span id="compare-month">+$0</span></div>
+              <div class="compare-line"><span>Annual difference</span><span id="compare-year">+$0</span></div>
+            </div>
+            <p class="hint compare-note">Estimated take-home after 2026 federal, payroll, and state taxes. Weekly and monthly figures split the yearly gap evenly. Not a pay stub and not a job offer.</p>
+          </section>
+        </section>
+
         <p class="disclaimer">
           The estimate uses publicly available tax information and payroll guidelines for estimation purposes only. It annualizes this check
           as if it repeats all year. The 2026 qualified overtime deduction, the extra half of time-and-a-half, is included in the federal

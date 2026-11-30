@@ -119,6 +119,23 @@ export function cents(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+export type OfferComparison = {
+  /** B's annual take-home minus A's. Positive means B pays more. */
+  annual: number;
+  weekly: number;
+  monthly: number;
+  winner: "a" | "b" | "tie";
+};
+
+/** Fair gap between two offers. Weekly and monthly split the yearly take-home difference. */
+export function compareTakeHome(a: PayResult, b: PayResult): OfferComparison {
+  const annual = cents(b.takeHomeAnnual - a.takeHomeAnnual);
+  const weekly = cents(annual / 52);
+  const monthly = cents(annual / 12);
+  const winner = Math.abs(annual) < 1 ? "tie" : annual > 0 ? "b" : "a";
+  return { annual, weekly, monthly, winner };
+}
+
 function clamp(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
   return Math.min(max, Math.max(min, value));

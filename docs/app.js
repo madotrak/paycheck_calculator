@@ -465,6 +465,8 @@ function boot() {
     };
   }
 
+  var compareOpen = false;
+
   function render() {
     var result = calculatePaycheck(readInputs());
     var heading = "Take-home " + result.checkLabel;
@@ -536,9 +538,12 @@ function boot() {
       list.appendChild(li);
     });
 
-    document.getElementById("dock-label").textContent = heading;
-    document.getElementById("dock-pay").textContent = formatMoney(result.takeHomePerCheck);
-    document.getElementById("dock-gross").childNodes[0].textContent = formatMoney(result.grossPerCheck);
+    if (!compareOpen) {
+      document.getElementById("dock-label").textContent = heading;
+      document.getElementById("dock-pay").textContent = formatMoney(result.takeHomePerCheck);
+      document.getElementById("dock-gross").childNodes[0].textContent = formatMoney(result.grossPerCheck);
+      document.getElementById("dock-gross").querySelector("span").textContent = "gross";
+    }
 
     var fullTime = FREQUENCY[values.frequency].fullTimeHours;
     var entered = parseAmount(values.regularHours) + parseAmount(values.overtimeHours);
@@ -617,6 +622,111 @@ function boot() {
   writeForm();
   setAdjust(hasAdjustments());
   render();
+  setupCompare();
+
+  function offerValue(which, key) {
+    var field = document.querySelector('[data-offer="' + which + '"][data-key="' + key + '"]');
+    return field ? field.value : "";
+  }
+
+  function resultForOffer(which, filing) {
+    var otRate = offerValue(which, "otRate");
+    return calculatePaycheck({
+      hourly: parseAmount(offerValue(which, "hourly")),
+      regularHours: parseAmount(offerValue(which, "hours")),
+      overtimeHours: parseAmount(offerValue(which, "overtime")),
+      overtimeMultiplier: otRate.trim() === "" ? 1.5 : parseAmount(otRate),
+      frequency: offerValue(which, "frequency") || "weekly",
+      filing: filing,
+      stateId: offerValue(which, "state") || "PA",
+      stateOverrideRate: null,
+      retirementRate: parseAmount(offerValue(which, "retirement")) / 100,
+      healthPerCheck: parseAmount(offerValue(which, "health")),
+      localRate: 0,
+      extraFederalPerCheck: 0,
+      postTaxPerCheck: 0,
+    });
+  }
+
+  function compareOffers(a, b) {
+    var annual = cents(b.takeHomeAnnual - a.takeHomeAnnual);
+    var weekly = cents(annual / 52);
+    var monthly = cents(annual / 12);
+    var winner = Math.abs(annual) < 1 ? "tie" : annual > 0 ? "b" : "a";
+    return { annual: annual, weekly: weekly, monthly: monthly, winner: winner };
+  }
+
+  function formatAhead(value) {
+    var rounded = Math.round(Math.abs(value));
+    return "+" + new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(rounded);
+  }
+
+  function renderCompare() {
+    var filing = document.getElementById("compare-filing").value;
+    var resultA = resultForOffer("a", filing);
+    var resultB = resultForOffer("b", filing);
+    var gap = compareOffers(resultA, resultB);
+    var nameA = offerValue("a", "name").trim() || "Job A";
+    var nameB = offerValue("b", "name").trim() || "Job B";
+    var winnerName = gap.winner === "a" ? nameA : nameB;
+    var results = document.getElementById("compare-results");
+    results.classList.toggle("is-tie", gap.winner === "tie");
+    document.getElementById("compare-winner").textContent = gap.winner === "tie" ? "These pay about the same" : winnerName + " pays more";
+    var week = gap.winner === "tie" ? "$0/week" : formatAhead(gap.weekly) + "/week";
+    document.getElementById("compare-week").textContent = week;
+    document.getElementById("compare-month").textContent = gap.winner === "tie" ? "$0" : formatAhead(gap.monthly);
+    document.getElementById("compare-year").textContent = gap.winner === "tie" ? "$0" : formatAhead(gap.annual);
+    fillSide("compare-side-a", nameA, resultA);
+    fillSide("compare-side-b", nameB, resultB);
+    document.getElementById("dock-label").textContent = gap.winner === "tie" ? "About the same" : winnerName + " pays more";
+    document.getElementById("dock-pay").textContent = week;
+    document.getElementById("dock-gross").childNodes[0].textContent = gap.winner === "tie" ? "$0" : formatAhead(gap.annual);
+    document.getElementById("dock-gross").querySelector("span").textContent = "a year";
+  }
+
+  function fillSide(id, name, result) {
+    var node = document.getElementById(id);
+    node.replaceChildren();
+    var label = document.createElement("span");
+    label.textContent = name;
+    var amount = document.createElement("strong");
+    amount.textContent = formatMoney(result.takeHomePerCheck);
+    node.appendChild(label);
+    node.appendChild(amount);
+    node.appendChild(document.createTextNode(formatMoney(result.takeHomeAnnual) + " a year · " + result.checkLabel));
+  }
+
+  function setupCompare() {
+    var layout = document.querySelector(".layout");
+    var promo = document.getElementById("compare-promo");
+    var view = document.getElementById("compare-view");
+    var mainState = document.getElementById("state");
+    ["a", "b"].forEach(function (which) {
+      var select = document.querySelector('[data-offer="' + which + '"][data-key="state"]');
+      select.innerHTML = mainState.innerHTML;
+      select.value = "PA";
+    });
+    function openCompare() {
+      compareOpen = true;
+      layout.hidden = true;
+      promo.hidden = true;
+      view.hidden = false;
+      renderCompare();
+      window.scrollTo(0, 0);
+    }
+    function closeCompare() {
+      compareOpen = false;
+      view.hidden = true;
+      layout.hidden = false;
+      promo.hidden = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    promo.addEventListener("click", openCompare);
+    document.getElementById("compare-back").addEventListener("click", closeCompare);
+    view.addEventListener("input", renderCompare);
+    view.addEventListener("change", renderCompare);
+  }
 }
 
 if (typeof document !== "undefined") boot();

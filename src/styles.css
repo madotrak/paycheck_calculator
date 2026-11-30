@@ -91,6 +91,15 @@ html.dark .dock-pay {
   color: #8fd6a4;
 }
 
+.compare-cta {
+  color: #2f6fed;
+  font-weight: 700;
+}
+
+html.dark .compare-cta {
+  color: #8eb4ff;
+}
+
 .store-links {
   display: flex;
   flex-wrap: wrap;
