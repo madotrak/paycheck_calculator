@@ -20,6 +20,76 @@ export const POLICY_UPDATED = "October 20, 2026";
 
 export const posts: Post[] = [
   {
+    slug: "hourly-wage-and-cost-of-living",
+    title: "An hourly wage is not the cost of living",
+    description: "A higher hourly rate raises take-home. A rent that stays put takes a smaller share of it.",
+    date: "December 1, 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "A job at $15 an hour and a job at $30 an hour are easy to rank on a poster. Living costs do not work that way. Rent, a transit pass, and a phone bill stay roughly the same size while the check changes. The useful comparison is monthly take-home, after taxes, set next to those bills.",
+      },
+      {
+        type: "h2",
+        text: "What full-time pay leaves in this estimate",
+      },
+      {
+        type: "p",
+        text: "Each line below is 40 hours a week, single, Pennsylvania, no city wage tax, no 401(k), and no health premium. The month is the yearly take-home divided by 12. These are planning numbers from the same 2026 federal, Social Security, Medicare, and Pennsylvania figures the calculator uses. A pay stub will not match to the penny, and another state will not match these dollars.",
+      },
+      {
+        type: "ul",
+        items: [
+          "$15 an hour is $600 gross a week. About $506 take-home. About $2,191 a month, and about $26,291 for the year.",
+          "$20 an hour is $800 gross. About $660 take-home. About $2,861 a month, and about $34,330 for the year.",
+          "$25 an hour is $1,000 gross. About $815 take-home. About $3,530 a month, and about $42,366 for the year.",
+          "$30 an hour is $1,200 gross. About $969 take-home. About $4,200 a month, and about $50,403 for the year.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "A rent that does not move",
+      },
+      {
+        type: "p",
+        text: "Keep one rent still so the wage is the only thing that changes. The figures below are round examples, not a city average and not a fair-market rent. At $1,600 a month:",
+      },
+      {
+        type: "ul",
+        items: [
+          "At $15, about $591 is left for everything else. Rent is about 73 percent of take-home.",
+          "At $20, about $1,261 is left. Rent is about 56 percent.",
+          "At $25, about $1,930 is left. Rent is about 45 percent.",
+          "At $30, about $2,600 is left. Rent is about 38 percent.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Doubling the wage from $15 to $30 almost doubles monthly take-home, from about $2,191 to about $4,200. What is left after that same $1,600 rent more than quadruples, from about $591 to about $2,600. Food, transit, and a phone bill that were tight on the lower check are a smaller piece of the higher one. That is the cost-of-living gap an hourly rate hides.",
+      },
+      {
+        type: "h2",
+        text: "A raise can lose to the rent",
+      },
+      {
+        type: "p",
+        text: "From $20 to $25, this Pennsylvania estimate adds about $669 a month in take-home, from about $2,861 to about $3,530. A different neighborhood, or a different city, where rent is $700 higher spends that raise before groceries. The wage went up. The cost of living went up with it. Compare the two take-home numbers with the two rents, not the two hourly rates alone.",
+      },
+      {
+        type: "h2",
+        text: "Tax is the smaller swing",
+      },
+      {
+        type: "p",
+        text: "The same $20 job, still single and full time, is about $660 a week in Pennsylvania and about $685 in Texas, which does not tax wages in this estimate. Philadelphia’s wage-tax preset, 3.74 percent, brings the Pennsylvania week to about $630. That is real money. It is also smaller than a few hundred dollars of rent. Use the state field, and the local tax field when a city tax is on the stub. Do not treat one state’s result as the cost of living everywhere.",
+      },
+      {
+        type: "p",
+        text: "Type the wage, the hours on one paycheck, the filing status, and the state. Read the yearly take-home and divide by 12 if the bill is monthly. Subtract rent, then the other bills you actually pay. What remains is the cushion. The calculator will not know your lease or a second job unless you put that income in yourself. This is an estimate for planning, not a pay stub, not a budget, and not tax advice. The [Internal Revenue Service](https://www.irs.gov) publishes the federal pieces.",
+      },
+    ],
+  },
+  {
     slug: "a-raise-is-not-take-home",
     title: "A raise is not the amount that hits your account",
     description: "A higher hourly wage raises the gross check by more than it raises take-home.",
