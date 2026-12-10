@@ -20,6 +20,100 @@ export const POLICY_UPDATED = "October 20, 2026";
 
 export const posts: Post[] = [
   {
+    slug: "tax-brackets-2027-versus-2026",
+    title: "What changed in the 2027 tax brackets",
+    description: "The rates stay 10 percent through 37 percent. The brackets and the standard deduction are higher than in 2026.",
+    date: "December 9, 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "The IRS released the 2027 inflation adjustments on November 5, 2026, in Revenue Procedure 2026-35. The seven rates are the same as 2026: 10, 12, 22, 24, 32, 35, and 37 percent. What moved is the taxable income where each rate starts, and the standard deduction in front of those brackets. The new figures apply to tax year 2027, generally the return filed in 2028. A 2026 paycheck is not recalculated.",
+      },
+      {
+        type: "h2",
+        text: "The standard deduction",
+      },
+      {
+        type: "p",
+        text: "Taxable income is what is left after the standard deduction, if that is the deduction you use. A larger deduction means less of the same wage is taxed.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Single, and married filing separately: $16,100 in 2026, $16,600 in 2027. Up $500.",
+          "Married filing jointly: $32,200 in 2026, $33,200 in 2027. Up $1,000.",
+          "Head of household: $24,150 in 2026, $24,925 in 2027. Up $775.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Single brackets",
+      },
+      {
+        type: "p",
+        text: "These are taxable income, not the hourly wage and not the gross check. The first figure is where that rate starts in 2026. The second is where it starts in 2027. Income under the first threshold is still taxed at 10 percent.",
+      },
+      {
+        type: "ul",
+        items: [
+          "12 percent: over $12,400 in 2026, over $12,800 in 2027.",
+          "22 percent: over $50,400, then over $52,025.",
+          "24 percent: over $105,700, then over $109,125.",
+          "32 percent: over $201,775, then over $208,325.",
+          "35 percent: over $256,225, then over $264,550.",
+          "37 percent: over $640,600, then over $661,375.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Married filing jointly",
+      },
+      {
+        type: "ul",
+        items: [
+          "12 percent: over $24,800 in 2026, over $25,600 in 2027.",
+          "22 percent: over $100,800, then over $104,050.",
+          "24 percent: over $211,400, then over $218,250.",
+          "32 percent: over $403,550, then over $416,650.",
+          "35 percent: over $512,450, then over $529,100.",
+          "37 percent: over $768,700, then over $793,650.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Head of household thresholds move up as well. The 22 percent rate starts over $69,650 of taxable income in 2027, up from $67,450 in 2026. The 37 percent rate starts over $661,350, up from $640,600. Married filing separately has its own table in the revenue procedure. Its standard deduction matches the single amount.",
+      },
+      {
+        type: "h2",
+        text: "What that does to the same wages",
+      },
+      {
+        type: "p",
+        text: "The rate on the last dollar often does not change. More of the wage sits in a lower bracket, and $500 more of a single filer’s wages is covered by the standard deduction. On a single return, if the standard deduction is the only subtraction and the same wages stay in the 12 percent bracket both years, federal income tax is $68 lower in 2027. That is about $1.31 a week.",
+      },
+      {
+        type: "p",
+        text: "Full-time work at $15, $20, $25, or $30 an hour, 40 hours a week, is in that 12 percent group under those assumptions. Forty hours at $20 is $41,600 of wages. Forty hours at $30 is $62,400. The federal income-tax difference on each of those years is $68, not 12 percent of the whole check.",
+      },
+      {
+        type: "p",
+        text: "The same single filer, still with only the standard deduction, saves $280.50 of federal income tax if the wages stay in the 22 percent bracket both years. That is about $5.39 a week. Forty hours at $35 an hour is $72,800 of wages, which lands in that group. A joint return that stays in the 12 percent bracket both years saves $136, twice the single figure, because the joint deduction and the joint brackets both widen.",
+      },
+      {
+        type: "h2",
+        text: "What these brackets do not change",
+      },
+      {
+        type: "p",
+        text: "Social Security and Medicare are not in this rate schedule. State tax is not in it either. Credits, a 401(k), health premiums, and a second job can move the result by more than the inflation adjustment. Takehome still estimates 2026. Do not type a 2027 wage into it and read the federal line as a 2027 tax.",
+      },
+      {
+        type: "p",
+        text: "This is a comparison of published brackets, not a pay stub and not tax advice. The [Internal Revenue Service](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) announcement and [Revenue Procedure 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) are the source for the 2027 figures.",
+      },
+    ],
+  },
+  {
     slug: "hourly-wage-and-cost-of-living",
     title: "An hourly wage is not the cost of living",
     description: "A higher hourly rate raises take-home. A rent that stays put takes a smaller share of it.",
