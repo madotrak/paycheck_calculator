@@ -20,6 +20,74 @@ export const POLICY_UPDATED = "October 20, 2026";
 
 export const posts: Post[] = [
   {
+    slug: "25-dollar-minimum-wage-paycheck",
+    title: "What a $25 minimum wage would mean for your paycheck",
+    description: "A $25 federal minimum wage is proposed in Congress. Here is the phase-in, and what full-time pay at $25 an hour looks like before and after tax.",
+    date: "December 18, 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "A $25 an hour federal minimum wage is being proposed in Congress. It is not law. The federal minimum is still $7.25 an hour, unchanged since 2009. Pennsylvania is one of 20 states still on that federal floor. The highest current rates sit well below $25: Washington at $17.13, California at $16.90, and Washington, D.C. at $18.40, on the [Department of Labor](https://www.dol.gov/agencies/whd/mw-consolidated) table.",
+      },
+      {
+        type: "h2",
+        text: "The paycheck math",
+      },
+      {
+        type: "p",
+        text: "At $25 an hour, full time, gross pay before taxes and deductions is simple. Forty hours is $1,000 a week. Every two weeks is $2,000. A year of 2,080 hours is $52,000, or about $4,333 a month if that year is divided by 12.",
+      },
+      {
+        type: "p",
+        text: "Compare that with today. At $7.25 an hour, the same 2,080 hours are $290 a week and $15,080 a year. At $15 an hour, they are $600 a week and $31,200 a year. So $25 is about 3.4 times the current federal floor, and $20,800 a year more in gross pay than a $15 wage at full time.",
+      },
+      {
+        type: "p",
+        text: "Gross is not take-home. In this estimate, a single filer in Pennsylvania, 40 hours a week, no city wage tax, no 401(k), and no health premium, keeps about $259 a week at $7.25. Those wages sit under the 2026 standard deduction, so the federal income-tax line is zero. Social Security, Medicare, and Pennsylvania tax still come out. The year is about $13,463. At $15, take-home is about $506 a week and about $26,291 a year. At $25, it is about $815 a week and about $42,366 a year. The gross jump from $7.25 to $25 is $36,920. Take-home rises by about $28,900, not the whole gross gap. The same $25 job in Texas, which does not tax wages in this estimate, is about $845 a week. Run your own state in the [paycheck calculator](https://paycheck.samadrobinson.com/). Enter the wage you make now, then enter $25, with the same hours and filing status. There is no side-by-side button. Two runs are the comparison.",
+      },
+      {
+        type: "h2",
+        text: "How it would phase in",
+      },
+      {
+        type: "p",
+        text: "Two main bills would move the floor to $25. Neither has passed either chamber. Both have been referred to committee.",
+      },
+      {
+        type: "p",
+        text: "The Working Families Living Wage Act, [H.R. 11298](https://www.congress.gov/bill/119th-congress/house-bill/11298), was introduced December 9, 2026, by Reps. Troy Carter, James Clyburn, and Bennie Thompson. It would move fast: $15 an hour six months after enactment, $18.33 after one year, $21.67 after 18 months, and $25 after two years. That bill also raises the tipped cash wage, in steps, to $7.34. It does not bring tipped pay all the way to $25.",
+      },
+      {
+        type: "p",
+        text: "The Living Wage for All Act, [H.R. 8555](https://www.congress.gov/bill/119th-congress/house-bill/8555), was introduced April 28, 2026, by Rep. Delia Ramirez. It moves slower: $25 on January 1, 2031, for large employers, and January 1, 2038, for smaller employers, then a tie to two-thirds of the national median hourly wage. Sen. Chris Murphy introduced a Senate companion. That slower approach would also end subminimum wages, including the tipped cash wage. The federal tipped cash wage is $2.13 an hour, unchanged since 1991.",
+      },
+      {
+        type: "p",
+        text: "Gig and contract workers are not covered by the minimum wage the way employees are. Neither bill would automatically turn that work into a $25 employee wage. Former Vice President Kamala Harris backed a $25 floor on December 17, 2026, and called $7.25 poverty wages. She did not lay out a phase-in.",
+      },
+      {
+        type: "h2",
+        text: "How it could affect the economy",
+      },
+      {
+        type: "p",
+        text: "Supporters argue the floor has lost value since 2009, that $25 is closer to what food, housing, child care, health care, and transportation cost, and that higher pay means more spending in local economies and fewer workers relying on public assistance. Critics argue one national number fits a high-cost city and a low-cost town very differently, and that employers facing about a 245 percent increase from $7.25 would cut hours, slow hiring, automate, or raise prices. Small businesses and restaurants are the usual example.",
+      },
+      {
+        type: "p",
+        text: "Nobody has run a $25 national floor before, so every forecast is an extrapolation. The [Congressional Budget Office](https://www.cbo.gov/publication/55410) studied a $15 federal floor in 2019. Its median estimate was higher wages for 17 million workers who would otherwise earn less than $15, about 1.3 million fewer people in poverty, and about 1.3 million fewer jobs, with a range from about zero to 3.7 million fewer jobs. That study is not a score of a $25 bill. A higher floor would scale up both sides of that tradeoff: bigger raises for workers who keep the hours, and more cost pressure where $25 sits far above local wages. Prices in labor-heavy work such as food, retail, and care would likely rise some. Workers already earning just above $25 would likely push for raises too.",
+      },
+      {
+        type: "h2",
+        text: "What to watch",
+      },
+      {
+        type: "p",
+        text: "Whether either bill moves out of committee, how tipped wages and small employers are written, and whether the final number is indexed so it does not freeze the way $7.25 did. Until then, the paycheck question is the one this site can answer. Put your current rate and $25 into the calculator with the same hours, state, and filing status. The result is an estimate, not a pay stub, not a prediction that either bill will pass, and not tax advice. Coverage of the debate is at [samadrobinson.com](https://samadrobinson.com/).",
+      },
+    ],
+  },
+  {
     slug: "tax-brackets-2027-versus-2026",
     title: "What changed in the 2027 tax brackets",
     description: "The rates stay 10 percent through 37 percent. The brackets and the standard deduction are higher than in 2026.",
