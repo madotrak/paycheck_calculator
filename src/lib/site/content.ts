@@ -20,6 +20,54 @@ export const POLICY_UPDATED = "October 20, 2026";
 
 export const posts: Post[] = [
   {
+    slug: "paycheck-changes-january-1-2027",
+    title: "What changes on a paycheck January 1, 2027",
+    description: "Withholding tables and the Social Security wage base switch with the calendar year. The rate on most hourly pay barely moves.",
+    date: "December 29, 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "January 1 is when payroll switches years. A check paid in 2026 still uses 2026 rules, even if some of those hours were worked in the last week of December. A check paid on or after January 1, 2027, uses the 2027 figures. The seven federal rates do not change. What moves is the wage base for Social Security, and the income thresholds built into federal withholding.",
+      },
+      {
+        type: "h2",
+        text: "Federal withholding",
+      },
+      {
+        type: "p",
+        text: "Employers figure federal income tax withholding from [Publication 15-T for 2027](https://www.irs.gov/publications/p15t). The rates stay 10, 12, 22, 24, 32, 35, and 37 percent. The standard deduction inside those tables is higher than 2026: $16,600 for single and married filing separately, up from $16,100; $33,200 for married filing jointly, up from $32,200; and $24,925 for head of household, up from $24,150.",
+      },
+      {
+        type: "p",
+        text: "On a single return, if the standard deduction is the only subtraction and the same wages stay in the 12 percent bracket both years, federal income tax is about $68 lower for the year. That is about $1.31 a week. Full-time work at $15, $20, $25, or $30 an hour is in that group under those assumptions. A bonus or other supplemental wage is still withheld at 22 percent, or at 37 percent after $1 million of supplemental wages in the year. The full bracket list is in [what changed in the 2027 tax brackets](https://paycheck.samadrobinson.com/docs/blog/tax-brackets-2027-versus-2026.html).",
+      },
+      {
+        type: "h2",
+        text: "Social Security and Medicare",
+      },
+      {
+        type: "p",
+        text: "The [Social Security Administration](https://www.ssa.gov/news/en/cola/factsheets/2027.html) set the 2027 contribution and benefit base at $192,300, up from $184,500. The employee rate stays 6.2 percent. Anyone whose 2027 wages stay under $184,500 sees no change in that rate and does not newly hit the cap. Wages between the old cap and the new one are newly taxed. That slice is $7,800, and 6.2 percent of it is $483.60 for the year. The employer pays the same $483.60. The most an employee pays in Social Security tax for 2027 is $11,922.60, up from $11,439.",
+      },
+      {
+        type: "p",
+        text: "Medicare stays 1.45 percent on every dollar of wages. There is still no Medicare wage cap. The extra 0.9 percent Medicare tax still starts at $200,000 of wages for a single filer and $250,000 for a joint return. Those thresholds are not adjusted for inflation. [Publication 15 for 2027](https://www.irs.gov/publications/p15) is the employer guide for both taxes.",
+      },
+      {
+        type: "h2",
+        text: "What the January stub does not do",
+      },
+      {
+        type: "p",
+        text: "The qualified overtime deduction is still described in the 2027 withholding guide as a deduction on the tax return. It does not automatically shrink the January paycheck. The same is true of other return deductions. Takehome still estimates 2026. Do not read its federal line as the tax on a 2027 stub. State tax, a 401(k), health premiums, and a second job can move the check by more than this inflation adjustment.",
+      },
+      {
+        type: "p",
+        text: "This is a comparison of published payroll rules, not a pay stub and not tax advice. Run the wage you have now in the [paycheck calculator](https://paycheck.samadrobinson.com/) for a 2026-style estimate, then expect the federal income-tax line on a typical hourly check to be only slightly lower once 2027 withholding starts.",
+      },
+    ],
+  },
+  {
     slug: "25-dollar-minimum-wage-paycheck",
     title: "What a $25 minimum wage would mean for your paycheck",
     description: "A $25 federal minimum wage is proposed in Congress. Here is the phase-in, and what full-time pay at $25 an hour looks like before and after tax.",

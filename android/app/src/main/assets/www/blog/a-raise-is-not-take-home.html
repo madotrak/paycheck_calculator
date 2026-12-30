@@ -38,6 +38,7 @@
           <p class="eyebrow">November 16, 2026</p>
           <h1>A raise is not the amount that hits your account</h1>
           <p class="lede">A higher hourly wage raises the gross check by more than it raises take-home.</p>
+          <p class="share-post"><button type="button" class="share-post-btn" data-share-title="A raise is not the amount that hits your account" data-share-url="https://paycheck.samadrobinson.com/docs/blog/a-raise-is-not-take-home.html">Share</button></p>
         </header>
         <article class="article">
           
@@ -84,6 +85,28 @@
           apply(dark);
         });
       })();
+      document.querySelectorAll("[data-share-url]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var title = button.getAttribute("data-share-title") || document.title;
+          var url = button.getAttribute("data-share-url");
+          if (window.PaycheckShare && window.PaycheckShare.share) {
+            window.PaycheckShare.share(title, url);
+            return;
+          }
+          if (navigator.share) {
+            navigator.share({ title: title, text: title, url: url }).catch(function () {});
+            return;
+          }
+          var previous = button.textContent;
+          var copied = function () {
+            button.textContent = "Link copied";
+            setTimeout(function () { button.textContent = previous; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(copied).catch(function () {});
+          }
+        });
+      });
     </script>
   </body>
 </html>

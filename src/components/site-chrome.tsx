@@ -118,11 +118,13 @@ export function InfoPage({
   eyebrow,
   title,
   lede,
+  share,
   children,
 }: {
   eyebrow: string;
   title: string;
   lede?: string;
+  share?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -134,6 +136,7 @@ export function InfoPage({
           <p className="text-sm font-medium text-muted">{eyebrow}</p>
           <h1 className="font-display text-title font-semibold tracking-tight">{title}</h1>
           {lede ? <p className="mt-3 max-w-prose text-muted">{lede}</p> : null}
+          {share}
         </header>
         <article className="flex max-w-prose flex-col gap-4">{children}</article>
         <SiteFooter />

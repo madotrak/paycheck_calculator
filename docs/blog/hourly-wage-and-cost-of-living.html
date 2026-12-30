@@ -48,6 +48,7 @@
           <p class="eyebrow">December 1, 2026</p>
           <h1>An hourly wage is not the cost of living</h1>
           <p class="lede">A higher hourly rate raises take-home. A rent that stays put takes a smaller share of it.</p>
+          <p class="share-post"><button type="button" class="share-post-btn" data-share-title="An hourly wage is not the cost of living" data-share-url="https://paycheck.samadrobinson.com/docs/blog/hourly-wage-and-cost-of-living.html">Share</button></p>
         </header>
         <article class="article">
           
@@ -101,6 +102,28 @@
           apply(dark);
         });
       })();
+      document.querySelectorAll("[data-share-url]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var title = button.getAttribute("data-share-title") || document.title;
+          var url = button.getAttribute("data-share-url");
+          if (window.PaycheckShare && window.PaycheckShare.share) {
+            window.PaycheckShare.share(title, url);
+            return;
+          }
+          if (navigator.share) {
+            navigator.share({ title: title, text: title, url: url }).catch(function () {});
+            return;
+          }
+          var previous = button.textContent;
+          var copied = function () {
+            button.textContent = "Link copied";
+            setTimeout(function () { button.textContent = previous; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(copied).catch(function () {});
+          }
+        });
+      });
     </script>
   </body>
 </html>

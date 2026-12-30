@@ -150,6 +150,28 @@ function page(options: {
           apply(dark);
         });
       })();
+      document.querySelectorAll("[data-share-url]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var title = button.getAttribute("data-share-title") || document.title;
+          var url = button.getAttribute("data-share-url");
+          if (window.PaycheckShare && window.PaycheckShare.share) {
+            window.PaycheckShare.share(title, url);
+            return;
+          }
+          if (navigator.share) {
+            navigator.share({ title: title, text: title, url: url }).catch(function () {});
+            return;
+          }
+          var previous = button.textContent;
+          var copied = function () {
+            button.textContent = "Link copied";
+            setTimeout(function () { button.textContent = previous; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(copied).catch(function () {});
+          }
+        });
+      });
     </script>
   </body>
 </html>
@@ -331,6 +353,7 @@ function postPage(slug: string): string {
           <p class="eyebrow">${escapeHtml(post.date)}</p>
           <h1>${escapeHtml(post.title)}</h1>
           <p class="lede">${escapeHtml(post.description)}</p>
+          <p class="share-post"><button type="button" class="share-post-btn" data-share-title="${escapeHtml(post.title)}" data-share-url="https://paycheck.samadrobinson.com/docs/blog/${post.slug}.html">Share</button></p>
         </header>
         <article class="article">
           ${post.blocks.some(blockHasAffiliate) ? `<p>${escapeHtml(AFFILIATE_DISCLOSURE)}</p>` : ""}

@@ -48,6 +48,7 @@
           <p class="eyebrow">December 9, 2026</p>
           <h1>What changed in the 2027 tax brackets</h1>
           <p class="lede">The rates stay 10 percent through 37 percent. The brackets and the standard deduction are higher than in 2026.</p>
+          <p class="share-post"><button type="button" class="share-post-btn" data-share-title="What changed in the 2027 tax brackets" data-share-url="https://paycheck.samadrobinson.com/docs/blog/tax-brackets-2027-versus-2026.html">Share</button></p>
         </header>
         <article class="article">
           
@@ -105,6 +106,28 @@
           apply(dark);
         });
       })();
+      document.querySelectorAll("[data-share-url]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var title = button.getAttribute("data-share-title") || document.title;
+          var url = button.getAttribute("data-share-url");
+          if (window.PaycheckShare && window.PaycheckShare.share) {
+            window.PaycheckShare.share(title, url);
+            return;
+          }
+          if (navigator.share) {
+            navigator.share({ title: title, text: title, url: url }).catch(function () {});
+            return;
+          }
+          var previous = button.textContent;
+          var copied = function () {
+            button.textContent = "Link copied";
+            setTimeout(function () { button.textContent = previous; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(copied).catch(function () {});
+          }
+        });
+      });
     </script>
   </body>
 </html>
