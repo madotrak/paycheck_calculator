@@ -28,22 +28,23 @@ function annual(id: string, result: ReturnType<typeof calculatePaycheck>): numbe
   return row.annual;
 }
 
-test("single filer federal tax on a clean $52,000 wage matches 2026 brackets", () => {
+test("single filer federal tax on a clean $52,000 wage matches 2027 brackets", () => {
   const result = calculatePaycheck(base({ hourly: 25 }));
   assert.equal(result.grossAnnual, 52_000);
-  assert.equal(annual("federal", result), 4_060);
+  // taxable 35,400; tax = 1,280 + 12% * 22,600 = 3,992
+  assert.equal(annual("federal", result), 3_992);
   assert.equal(annual("social-security", result), 3_224);
   assert.equal(annual("medicare", result), 754);
   assert.equal(annual("state", result), 0);
-  assert.equal(result.takeHomeAnnual, 43_962);
+  assert.equal(result.takeHomeAnnual, 44_030);
   assert.equal(result.federalMarginal, 0.12);
 });
 
 test("married joint wage stays in the 12% bracket", () => {
   const result = calculatePaycheck(base({ hourly: 48, filing: "mfj", stateId: "FL" }));
   assert.equal(result.grossAnnual, 99_840);
-  // taxable = 99840 - 32200 = 67640; tax = 2480 + 12% * (67640 - 24800) = 7620.80
-  assert.equal(annual("federal", result), 7_620.8);
+  // taxable = 99,840 - 33,200 = 66,640; tax = 2,560 + 12% * (66,640 - 25,600) = 7,484.80
+  assert.equal(annual("federal", result), 7_484.8);
 });
 
 test("Pennsylvania taxes gross wages and does not deduct 401(k)", () => {
@@ -52,8 +53,8 @@ test("Pennsylvania taxes gross wages and does not deduct 401(k)", () => {
   );
   assert.equal(result.grossAnnual, 41_600);
   assert.equal(annual("retirement", result), 4_160);
-  // FIT wages 37,440; taxable 21,340; tax = 1240 + 12% * 8940 = 2312.80
-  assert.equal(annual("federal", result), 2_312.8);
+  // FIT wages 37,440; taxable 20,840; tax = 1,280 + 12% * 8,040 = 2,244.80
+  assert.equal(annual("federal", result), 2_244.8);
   // PA wage base stays 41,600 because deferrals are not deductible.
   assert.equal(annual("state", result), 1_277.12);
   assert.equal(annual("local", result), 1_555.84);
@@ -71,28 +72,28 @@ test("overtime is paid at the multiplier and Social Security stops at the wage b
 
   const high = calculatePaycheck(base({ hourly: 200, regularHours: 40 }));
   assert.equal(high.grossAnnual, 416_000);
-  assert.equal(annual("social-security", high), 11_439);
+  assert.equal(annual("social-security", high), 11_922.6);
   assert.ok(annual("additional-medicare", high) > 0);
 });
 
-test("2026 qualified overtime deduction lowers federal tax only", () => {
+test("qualified overtime deduction lowers 2027 federal tax only", () => {
   const result = calculatePaycheck(base({ hourly: 20, overtimeHours: 10, stateId: "TX" }));
   // 10 hours × $20 × 0.5 × 52 = $5,200 FLSA premium. Gross $57,200 taxes like $52,000.
   assert.equal(result.grossAnnual, 57_200);
-  assert.equal(annual("federal", result), 4_060);
+  assert.equal(annual("federal", result), 3_992);
   assert.match(result.rows.find((item) => item.id === "federal")?.detail ?? "", /overtime deduction \$5,200\.00/);
   assert.equal(annual("social-security", result), 3_546.4);
   assert.equal(annual("medicare", result), 829.4);
-  assert.equal(result.takeHomeAnnual, 48_764.2);
+  assert.equal(result.takeHomeAnnual, 48_832.2);
 });
 
 test("double time only deducts the FLSA half, and separate filers get none", () => {
   const doubled = calculatePaycheck(base({ hourly: 20, overtimeHours: 10, overtimeMultiplier: 2 }));
   assert.equal(doubled.grossAnnual, 62_400);
-  assert.equal(annual("federal", doubled), 4_684);
+  assert.equal(annual("federal", doubled), 4_616);
 
   const separate = calculatePaycheck(base({ hourly: 20, overtimeHours: 10, filing: "mfs" }));
-  assert.equal(annual("federal", separate), 4_684);
+  assert.equal(annual("federal", separate), 4_616);
   assert.match(separate.rows.find((item) => item.id === "federal")?.detail ?? "", /joint return/);
 });
 
@@ -115,11 +116,12 @@ test("two job offers compare on annual take-home", () => {
   assert.ok(behind.annual < 0);
 });
 
-test("Publication 15-T 2026 annual percentage checkpoints", () => {
-  assert.equal(federalIncomeTax(656_700, "single"), 192_979.25);
-  assert.equal(federalIncomeTax(800_900, "mfj"), 206_583.5);
-  assert.equal(federalIncomeTax(280_350, "hoh"), 56_631);
-  assert.equal(federalIncomeTax(280_375, "hoh"), 56_639.75);
+test("2027 rate-table checkpoints from Revenue Procedure 2026-35", () => {
+  // Wages set so taxable income lands on a published bracket threshold.
+  assert.equal(federalIncomeTax(677_975, "single"), 199_237.75);
+  assert.equal(federalIncomeTax(826_850, "mfj"), 213_290.5);
+  assert.equal(federalIncomeTax(686_275, "hoh"), 197_360);
+  assert.equal(federalIncomeTax(413_425, "mfs"), 106_645.25);
   assert.equal(qualifiedOvertimeDeduction(5_200, 100_000, "single"), 5_200);
   assert.equal(qualifiedOvertimeDeduction(20_000, 100_000, "single"), 12_500);
   assert.equal(qualifiedOvertimeDeduction(20_000, 100_000, "mfj"), 20_000);

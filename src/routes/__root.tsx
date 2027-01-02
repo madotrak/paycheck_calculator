@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Estimate take-home pay from an hourly wage, hours, overtime, and 2026 federal, state, and payroll taxes.",
+          "Estimate take-home pay from an hourly wage, hours, overtime, and 2027 federal and payroll taxes.",
       },
       { name: "theme-color", content: "#f2f1ee" },
     ],

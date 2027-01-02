@@ -8,7 +8,7 @@ export const Route = createFileRoute("/blog/")({
       { title: "Blog · Takehome" },
       {
         name: "description",
-        content: "Articles on hourly pay, overtime, 2026 federal tax, FICA, and local wage taxes.",
+        content: "Articles on hourly pay, overtime, federal tax, FICA, and local wage taxes.",
       },
     ],
   }),

@@ -168,7 +168,7 @@ export function CompareMode({ states, onBack }: { states: StateRule[]; onBack: (
             </div>
           </div>
           <p className="mt-3 text-sm text-faint">
-            Estimated take-home after 2026 federal, payroll, and state taxes. Weekly and monthly figures split the yearly gap evenly.
+            Estimated take-home after 2027 federal and payroll taxes, plus a simplified state estimate. Weekly and monthly figures split the yearly gap evenly.
             Not a pay stub and not a job offer.
           </p>
         </section>

@@ -59,11 +59,11 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "The qualified overtime deduction is still described in the 2027 withholding guide as a deduction on the tax return. It does not automatically shrink the January paycheck. The same is true of other return deductions. Takehome still estimates 2026. Do not read its federal line as the tax on a 2027 stub. State tax, a 401(k), health premiums, and a second job can move the check by more than this inflation adjustment.",
+        text: "The qualified overtime deduction is still described in the 2027 withholding guide as a deduction on the tax return. It does not automatically shrink the January paycheck. The same is true of other return deductions. Takehome estimates 2027 federal income tax, Social Security, and Medicare. State amounts are still simplified. It is not a pay stub. State tax, a 401(k), health premiums, and a second job can move the check by more than this inflation adjustment.",
       },
       {
         type: "p",
-        text: "This is a comparison of published payroll rules, not a pay stub and not tax advice. Run the wage you have now in the [paycheck calculator](https://paycheck.samadrobinson.com/) for a 2026-style estimate, then expect the federal income-tax line on a typical hourly check to be only slightly lower once 2027 withholding starts.",
+        text: "This is a comparison of published payroll rules, not a pay stub and not tax advice. Run the wage you have now in the [paycheck calculator](https://paycheck.samadrobinson.com/). The federal line uses the 2027 brackets and standard deduction.",
       },
     ],
   },
@@ -221,7 +221,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Social Security and Medicare are not in this rate schedule. State tax is not in it either. Credits, a 401(k), health premiums, and a second job can move the result by more than the inflation adjustment. Takehome still estimates 2026. Do not type a 2027 wage into it and read the federal line as a 2027 tax.",
+        text: "Social Security and Medicare are not in this rate schedule. State tax is not in it either. Credits, a 401(k), health premiums, and a second job can move the result by more than the inflation adjustment. Takehome uses these 2027 brackets, the 2027 standard deduction, and the $192,300 Social Security wage base. State amounts are still simplified estimates.",
       },
       {
         type: "p",
@@ -245,7 +245,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Each line below is 40 hours a week, single, Pennsylvania, no city wage tax, no 401(k), and no health premium. The month is the yearly take-home divided by 12. These are planning numbers from the same 2026 federal, Social Security, Medicare, and Pennsylvania figures the calculator uses. A pay stub will not match to the penny, and another state will not match these dollars.",
+        text: "Each line below is 40 hours a week, single, Pennsylvania, no city wage tax, no 401(k), and no health premium. The month is the yearly take-home divided by 12. These dollars use the 2026 federal, Social Security, Medicare, and Pennsylvania figures from when this article was written. The calculator now uses 2027 federal and payroll figures, so a new run will not match these lines to the dollar. A pay stub will not match to the penny either, and another state will not match these dollars.",
       },
       {
         type: "ul",
@@ -614,7 +614,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "What does the overtime rate mean?",
     answer:
-      "It is a multiplier on your hourly wage. 1.5 means time-and-a-half. Regular hours stay at your normal wage. Only the overtime hours use the multiplier. The 2026 federal deduction, when it applies, uses only the extra half of time-and-a-half. It does not remove Social Security, Medicare, or state tax.",
+      "It is a multiplier on your hourly wage. 1.5 means time-and-a-half. Regular hours stay at your normal wage. Only the overtime hours use the multiplier. The federal qualified overtime deduction, when it applies, uses only the extra half of time-and-a-half. It does not remove Social Security, Medicare, or state tax.",
   },
   {
     question: "Does a 401(k) lower every tax?",

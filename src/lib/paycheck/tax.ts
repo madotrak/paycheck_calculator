@@ -1,11 +1,10 @@
 /**
- * 2026 U.S. paycheck tax constants.
- * Federal brackets match IRS Publication 15-T (2026) standard withholding
- * schedules for a Form W-4 with Step 2 unchecked. The publication's $8,600
- * adjustment ($12,900 if married filing jointly) plus its 0% band equals
- * these standard deductions.
- * Social Security wage base: $184,500 (employee OASDI 6.2%).
- * State figures are simplified estimates from published 2026 rate ranges — not withholding tables.
+ * 2027 U.S. paycheck tax constants.
+ * Federal brackets and the standard deduction are the tax-year 2027 rate
+ * tables in Revenue Procedure 2026-35. They match the income-tax side of
+ * IRS Publication 15-T (2027) withholding for a Form W-4 with Step 2 unchecked.
+ * Social Security wage base: $192,300 (employee OASDI 6.2%).
+ * State figures are simplified estimates — not 2027 withholding tables.
  */
 
 export type FilingStatus = "single" | "mfj" | "mfs" | "hoh";
@@ -13,54 +12,54 @@ export type FilingStatus = "single" | "mfj" | "mfs" | "hoh";
 export type Bracket = readonly [floor: number, rate: number];
 
 export const STANDARD_DEDUCTION: Record<FilingStatus, number> = {
-  single: 16_100,
-  mfs: 16_100,
-  mfj: 32_200,
-  hoh: 24_150,
+  single: 16_600,
+  mfs: 16_600,
+  mfj: 33_200,
+  hoh: 24_925,
 };
 
-/** Lower bounds of each marginal rate. Head-of-household upper bands follow the single schedule. */
+/** Lower bounds of each marginal rate, from Rev. Proc. 2026-35. */
 export const FEDERAL_BRACKETS: Record<FilingStatus, readonly Bracket[]> = {
   single: [
     [0, 0.1],
-    [12_400, 0.12],
-    [50_400, 0.22],
-    [105_700, 0.24],
-    [201_775, 0.32],
-    [256_225, 0.35],
-    [640_600, 0.37],
+    [12_800, 0.12],
+    [52_025, 0.22],
+    [109_125, 0.24],
+    [208_325, 0.32],
+    [264_550, 0.35],
+    [661_375, 0.37],
   ],
   mfs: [
     [0, 0.1],
-    [12_400, 0.12],
-    [50_400, 0.22],
-    [105_700, 0.24],
-    [201_775, 0.32],
-    [256_225, 0.35],
-    [640_600, 0.37],
+    [12_800, 0.12],
+    [52_025, 0.22],
+    [109_125, 0.24],
+    [208_325, 0.32],
+    [264_550, 0.35],
+    [396_825, 0.37],
   ],
   mfj: [
     [0, 0.1],
-    [24_800, 0.12],
-    [100_800, 0.22],
-    [211_400, 0.24],
-    [403_550, 0.32],
-    [512_450, 0.35],
-    [768_700, 0.37],
+    [25_600, 0.12],
+    [104_050, 0.22],
+    [218_250, 0.24],
+    [416_650, 0.32],
+    [529_100, 0.35],
+    [793_650, 0.37],
   ],
   hoh: [
     [0, 0.1],
-    [17_700, 0.12],
-    [67_450, 0.22],
-    [105_700, 0.24],
-    [201_750, 0.32],
-    [256_200, 0.35],
-    [640_600, 0.37],
+    [18_250, 0.12],
+    [69_650, 0.22],
+    [109_100, 0.24],
+    [208_300, 0.32],
+    [264_550, 0.35],
+    [661_350, 0.37],
   ],
 };
 
 export const SOCIAL_SECURITY_RATE = 0.062;
-export const SOCIAL_SECURITY_WAGE_BASE = 184_500;
+export const SOCIAL_SECURITY_WAGE_BASE = 192_300;
 export const MEDICARE_RATE = 0.0145;
 export const ADDITIONAL_MEDICARE_RATE = 0.009;
 
@@ -72,7 +71,7 @@ export const ADDITIONAL_MEDICARE_THRESHOLD: Record<FilingStatus, number> = {
   mfs: 125_000,
 };
 
-/** Qualified overtime premium deduction under the 2026 law. The half of time-and-a-half only. */
+/** Qualified overtime premium deduction. The half of time-and-a-half only. Still in effect for 2027. */
 export const OVERTIME_DEDUCTION_CAP: Record<FilingStatus, number> = {
   single: 12_500,
   mfs: 12_500,

@@ -126,16 +126,35 @@ html.in-app .play-badge {
   display: none;
 }
 
+html.in-app .store-links {
+  width: 100%;
+}
+
 html.in-app .app-home {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 3.25rem;
   align-items: center;
-  height: 2.75rem;
+  justify-content: center;
+  margin-top: 0.25rem;
+  border: 2px solid #0f5c32;
   border-radius: 999px;
-  background: var(--color-accent);
-  padding: 0 0.9rem;
-  color: var(--color-accent-fg);
-  font-weight: 600;
+  background: #1b7a43;
+  padding: 0.8rem 1.25rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  box-shadow: 0 2px 0 #0f5c32;
+}
+
+html.dark.in-app .app-home {
+  border-color: #c8f5d8;
+  background: #1f8f4e;
+  color: #ffffff;
+  box-shadow: none;
 }
 
 @media (min-width: 64rem) {

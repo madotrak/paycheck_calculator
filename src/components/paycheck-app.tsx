@@ -415,7 +415,7 @@ export function PaycheckApp() {
 
         <p className="max-w-3xl text-sm text-faint">
           The estimate uses publicly available tax information and payroll guidelines for estimation purposes only. It annualizes this check
-          as if it repeats all year. The 2026 qualified overtime deduction, the extra half of time-and-a-half, is included in the federal
+          as if it repeats all year. The qualified overtime deduction, the extra half of time-and-a-half, is included in the federal
           income-tax line when the income limits allow it. Social Security, Medicare, and state tax still apply to that pay. A pay stub may
           withhold more until the deduction is claimed on the return. State amounts for graduated-tax states are simplified, not official
           withholding tables. It skips tax credits, itemizing, and local taxes unless you add a rate. Not tax, legal, or payroll advice.

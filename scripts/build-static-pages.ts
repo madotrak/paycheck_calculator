@@ -320,7 +320,7 @@ const faq = page({
 
 const blogIndex = page({
   title: "Blog · Takehome",
-  description: "Articles on hourly pay, overtime, 2026 federal tax, FICA, and local wage taxes.",
+  description: "Articles on hourly pay, overtime, federal tax, FICA, and local wage taxes.",
   current: "Blog",
   depth: "../",
   body: `<header class="page">
